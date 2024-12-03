@@ -1,5 +1,5 @@
 ### Hi, I'm Mushfiqur Rahman Bhuiyan
-## Currently working at Daraz as Regional Data Analyst
+## Currently working as Data Analyst
 
 
 
@@ -30,4 +30,4 @@
 ---
 
 [linkedin]: https://www.linkedin.com/in/mushfiqurrb
-[facebook]: https://www.facebook.com/mushfiqur.rahman.3511
+[facebook]: https://www.facebook.com/mushfiqurrb
