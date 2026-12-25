@@ -89,12 +89,11 @@ STARTS = [month_index(r[0]) for r in ROLES] + [TOTAL]
 HERO_TITLE = "Mushfiqur Rahman Bhuiyan. One bar per month of work since December 2020, stepping up with each role."
 
 
-def grow(axis):
-    return (f"@media (prefers-reduced-motion:no-preference){{.b{{animation:g .7s cubic-bezier(.2,.8,.2,1) backwards}}"
-            f"@keyframes g{{from{{transform:scale{axis}(0)}}}}}}")
+GROW = ("@media (prefers-reduced-motion:no-preference){.b{animation:g .7s cubic-bezier(.2,.8,.2,1) backwards}"
+        "@keyframes g{from{transform:scaleY(0)}}}")
 
 
-def hero_wide(theme):
+def hero(theme):
     w, h, left, base = 880, 440, 44, 396
     pitch = (w - 2 * left) / TOTAL
     tops = [348, 290, 232, 174, 116]
@@ -116,33 +115,14 @@ def hero_wide(theme):
         out.append(BOLD.draw(employer, x, y, 14, theme["ink"], anchor))
     for year in range(ROLES[0][0][0] + 1, NOW[0] + 1):
         out.append(REGULAR.draw(str(year), left + month_index((year, 1)) * pitch, base + 20, 12, theme["soft"]))
-    return svg(w, h, theme, HERO_TITLE, out, grow("Y"))
-
-
-def hero_narrow(theme):
-    w, left, top, pitch = 400, 24, 176, 6.6
-    h = round(top + TOTAL * pitch + 24)
-    lengths = [40, 72, 104, 136, 168]
-    out = [BOLD.draw(line, left - 2, 56 + 41 * i, 39, theme["ink"]) for i, line in enumerate(NAME)]
-    out += [REGULAR.draw(line, left, 128 + 21 * i, 17, theme["soft"]) for i, line in enumerate(TITLE)]
-    for r, (_, employer, role) in enumerate(ROLES):
-        for m in range(STARTS[r], STARTS[r + 1]):
-            y = top + (TOTAL - 1 - m) * pitch
-            out.append(f'<rect class="b" x="{left}" y="{y:.1f}" width="{lengths[r]}" height="{pitch * .62:.1f}" '
-                       f'fill="{color(theme, m / (TOTAL - 1))}" '
-                       f'style="transform-origin:{left}px 0;animation-delay:{m * 14}ms"/>')
-        x, y = left + lengths[r] + 14, top + (TOTAL - STARTS[r + 1]) * pitch + 11
-        out.append(BOLD.draw(employer, x, y, 15.5, theme["ink"]))
-        for i, line in enumerate([" ".join(role)] if len(role[0]) < 10 else role):
-            out.append(REGULAR.draw(line, x, y + 18 * (i + 1), 14.5, theme["soft"]))
-    return svg(w, h, theme, HERO_TITLE, out, grow("X"))
+    return svg(w, h, theme, HERO_TITLE, out, GROW)
 
 
 FLOW_TITLE = ("Tools, in the order data moves through them. Databases: " + ", ".join(SOURCES) + ". "
               + " ".join(f"{n}: {', '.join(t)}." for n, t in STAGES) + " Dashboards: " + ", ".join(OUTPUTS) + ".")
 
 
-def flow_wide(theme):
+def flow(theme):
     w, h, mid = 880, 264, 146
     out, x0, x1, xa, xb = [], 190, 312, 632, 728
     grad = "".join(f'<stop offset="{i / 8}" stop-color="{color(theme, i / 8)}"/>' for i in range(9))
@@ -174,32 +154,6 @@ def flow_wide(theme):
     return svg(w, h, theme, FLOW_TITLE, out)
 
 
-def flow_narrow(theme):
-    rows = [("Databases", SOURCES), *STAGES, ("Dashboards", OUTPUTS)]
-    w, x, step, top = 400, 44, 82, 44
-    h = top + step * (len(rows) - 1) + 60
-    end = top + step * (len(rows) - 1)
-    grad = "".join(f'<stop offset="{i / 8}" stop-color="{color(theme, i / 8)}"/>' for i in range(9))
-    out = [f'<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{top}" y2="{end}">{grad}</linearGradient></defs>',
-           f'<path d="{"".join(f"M{x + d * 3.2:.1f} {top}V{end}" for d in (-2, -1, 0, 1, 2))}" fill="none" stroke="url(#g)" stroke-width="1.5"/>']
-    for i, (name, tools) in enumerate(rows):
-        y, c = top + i * step, color(theme, i / (len(rows) - 1))
-        out.append(f'<circle cx="{x}" cy="{y}" r="15" fill="{theme["bg"]}" stroke="{c}" stroke-width="2.5"/><circle cx="{x}" cy="{y}" r="5" fill="{c}"/>')
-        out.append(BOLD.draw(name, x + 34, y - 3, 15.5, theme["soft"]))
-        lines = [""]
-        for j, tool in enumerate(tools):
-            word = tool + ("," if j < len(tools) - 1 else "")
-            joined = f"{lines[-1]} {word}".strip()
-            if REGULAR.width(joined, 16.5) > w - x - 34 - 24:
-                lines.append(word)
-            else:
-                lines[-1] = joined
-        for j, line in enumerate(lines):
-            out.append(REGULAR.draw(line, x + 34, y + 18 + 20 * j, 16.5, theme["ink"]))
-    return svg(w, h, theme, FLOW_TITLE, out)
-
-
 for mode, palette in THEMES.items():
-    for name, draw in [("hero", hero_wide), ("hero-mobile", hero_narrow),
-                       ("toolkit", flow_wide), ("toolkit-mobile", flow_narrow)]:
+    for name, draw in [("hero", hero), ("toolkit", flow)]:
         (OUT / f"{name}-{mode}.svg").write_text(draw(palette), encoding="utf-8")

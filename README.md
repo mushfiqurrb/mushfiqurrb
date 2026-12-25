@@ -1,7 +1,5 @@
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <img src="assets/hero-light.svg" width="100%" alt="Mushfiqur Rahman Bhuiyan. Data and analytics, from pipeline to product decision.">
 </picture>
@@ -28,8 +26,6 @@ I lead analytics for **Toffee**, the OTT streaming platform at banglalink (VEON 
 ## Toolkit
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/toolkit-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/toolkit-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.svg">
   <img src="assets/toolkit-light.svg" width="100%" alt="Databases: MySQL, PostgreSQL, Microsoft SQL Server. Pipelines: Python, SQL, dbt. Warehouse: BigQuery. Analysis: Python, R. Dashboards: Power BI, Tableau, Looker Studio, Metabase, Mixpanel, Retool.">
 </picture>
